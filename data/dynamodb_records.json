@@ -1,0 +1,120 @@
+{
+  "table_name": "ResumeTable",
+  "key_schema": {
+    "partition_key": {
+      "name": "section",
+      "type": "S"
+    },
+    "sort_key": {
+      "name": "item_id",
+      "type": "S"
+    }
+  },
+  "item_count": 7,
+  "items": [
+    {
+      "section": "INFO",
+      "item_id": "profile",
+      "name": "Elena Vance",
+      "title": "Senior Cloud Solutions Architect",
+      "email": "elena.vance@cloudcraft.example.com",
+      "location": "Seattle, WA",
+      "linkedin": "https://www.linkedin.com/in/elenavance-cloud",
+      "github": "https://github.com/elenavance-aws",
+      "summary": "AWS-certified Senior Cloud Solutions Architect with 9+ years of experience designing high-throughput, event-driven serverless platforms, multi-region DynamoDB architectures, and zero-trust API ecosystems. Proven track record reducing infrastructure TCO by 45%+ while achieving 99.99% availability across mission-critical financial and SaaS workloads."
+    },
+    {
+      "section": "EXPERIENCE",
+      "item_id": "job_1",
+      "sort_order": 1,
+      "company": "Stratos Cloud Systems",
+      "role": "Senior Cloud Solutions Architect",
+      "dates": "2023-03 - Present",
+      "highlights": [
+        "Architected a multi-region serverless payments API using API Gateway, AWS Lambda (Python 3.12), and DynamoDB Global Tables sustaining 12,000+ RPS at sub-35ms p99 latency.",
+        "Led enterprise migration of 18 monolithic microservices to event-driven AWS SAM and EventBridge topologies, cutting monthly AWS compute spend by 48%.",
+        "Designed single-table DynamoDB data models with composite partition/sort keys and GSI access patterns, eliminating cross-service joins.",
+        "Established automated CI/CD governance guardrails with CloudFormation drift detection, IAM least-privilege policies, and AWS WAF rate-limiting."
+      ]
+    },
+    {
+      "section": "EXPERIENCE",
+      "item_id": "job_2",
+      "sort_order": 2,
+      "company": "Nimbus FinTech",
+      "role": "Lead Serverless Engineer",
+      "dates": "2020-06 - 2023-02",
+      "highlights": [
+        "Built real-time fraud scoring pipelines with Kinesis Data Streams, Lambda, and Step Functions processing 4.5M daily transactions.",
+        "Implemented API Gateway Usage Plans, API Key rotation workflows, and Cognito JWT authorizers to onboard 60+ B2B fintech partners securely.",
+        "Reduced Lambda cold-start latency by 62% through dependency layer optimization, provisioned concurrency tuning, and ARM64 Graviton2 adoption."
+      ]
+    },
+    {
+      "section": "EXPERIENCE",
+      "item_id": "job_3",
+      "sort_order": 3,
+      "company": "Aether Analytics",
+      "role": "Cloud Platform Engineer",
+      "dates": "2017-08 - 2020-05",
+      "highlights": [
+        "Automated multi-account AWS landing zones and VPC networking baselines using CloudFormation StackSets and Python boto3 tooling.",
+        "Developed serverless ETL ingestion services using S3 event notifications, Lambda, and DynamoDB Streams for near-real-time customer telemetry.",
+        "Authored unit and integration test suites with pytest and local AWS mocks, raising deployment confidence and cutting rollback rates by 70%."
+      ]
+    },
+    {
+      "section": "EDUCATION",
+      "item_id": "edu_1",
+      "sort_order": 1,
+      "degree": "M.S. in Computer Science (Distributed Systems)",
+      "institution": "University of Washington",
+      "year": "2017",
+      "honors": "Graduated with Distinction; Graduate Research Fellow in Cloud Computing"
+    },
+    {
+      "section": "EDUCATION",
+      "item_id": "edu_2",
+      "sort_order": 2,
+      "degree": "B.S. in Software Engineering",
+      "institution": "California Polytechnic State University",
+      "year": "2015",
+      "honors": "Magna Cum Laude, Dean's List (All Quarters)"
+    },
+    {
+      "section": "SKILLS",
+      "item_id": "tech_skills",
+      "languages": [
+        "Python",
+        "TypeScript",
+        "SQL",
+        "Bash",
+        "Go"
+      ],
+      "cloud": [
+        "AWS Lambda",
+        "Amazon API Gateway",
+        "Amazon DynamoDB",
+        "AWS CloudFormation / SAM",
+        "Amazon EventBridge",
+        "AWS Step Functions",
+        "Amazon S3",
+        "AWS IAM & KMS",
+        "Amazon CloudWatch"
+      ],
+      "frameworks": [
+        "FastAPI",
+        "Pydantic",
+        "Boto3",
+        "Pytest",
+        "AWS Powertools for Lambda"
+      ],
+      "certifications": [
+        "AWS Certified Solutions Architect - Professional",
+        "AWS Certified DevOps Engineer - Professional",
+        "AWS Certified Security - Specialty",
+        "AWS Certified Database - Specialty"
+      ]
+    }
+  ]
+}
