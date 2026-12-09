@@ -179,3 +179,12 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Explicit submission ignores (SAM, virtual environments, macOS, Python bytecode)
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.aws-sam/
+.DS_Store
