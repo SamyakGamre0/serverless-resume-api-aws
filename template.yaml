@@ -1,0 +1,128 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Serverless Resume REST API with API Gateway, Lambda, and DynamoDB.
+
+Resources:
+  ResumeDynamoDBTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: ResumeTable
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: section
+          AttributeType: S
+        - AttributeName: item_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: section
+          KeyType: HASH
+        - AttributeName: item_id
+          KeyType: RANGE
+
+  ResumeApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: ServerlessResumeApi
+      StageName: Prod
+      Cors:
+        AllowMethods: "'GET,OPTIONS'"
+        AllowHeaders: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+        AllowOrigin: "'*'"
+      Auth:
+        ApiKeyRequired: true
+
+  ResumeUsagePlan:
+    Type: AWS::ApiGateway::UsagePlan
+    DependsOn: ResumeApiProdStage
+    Properties:
+      UsagePlanName: ServerlessResumeUsagePlan
+      Description: Rate-limited usage plan for Serverless Resume REST API
+      ApiStages:
+        - ApiId: !Ref ResumeApi
+          Stage: Prod
+      Throttle:
+        RateLimit: 5
+        BurstLimit: 10
+      Quota:
+        Limit: 1000
+        Period: MONTH
+
+  ResumeApiKey:
+    Type: AWS::ApiGateway::ApiKey
+    Properties:
+      Name: ServerlessResumeApiKey
+      Description: API Key for Serverless Resume REST API
+      Enabled: true
+
+  ResumeUsagePlanKey:
+    Type: AWS::ApiGateway::UsagePlanKey
+    Properties:
+      KeyId: !Ref ResumeApiKey
+      KeyType: API_KEY
+      UsagePlanId: !Ref ResumeUsagePlan
+
+  ResumeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: ServerlessResumeFunction
+      CodeUri: .
+      Handler: lambda/app.lambda_handler
+      Runtime: python3.12
+      MemorySize: 256
+      Timeout: 10
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref ResumeDynamoDBTable
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref ResumeDynamoDBTable
+      Events:
+        GetResume:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ResumeApi
+            Path: /resume
+            Method: get
+        GetInfo:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ResumeApi
+            Path: /info
+            Method: get
+        GetExperience:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ResumeApi
+            Path: /experience
+            Method: get
+        GetEducation:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ResumeApi
+            Path: /education
+            Method: get
+        GetSkills:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ResumeApi
+            Path: /skills
+            Method: get
+        GetHealth:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ResumeApi
+            Path: /health
+            Method: get
+
+Outputs:
+  ApiUrl:
+    Description: Prod API Gateway endpoint URL
+    Value: !Sub "https://${ResumeApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"
+
+  ApiKeyId:
+    Description: Auto-generated API Key resource ID
+    Value: !Ref ResumeApiKey
+
+  DynamoDBTableName:
+    Description: Name of the provisioned DynamoDB table
+    Value: !Ref ResumeDynamoDBTable

@@ -88,7 +88,7 @@ def load_local_resume() -> dict[str, Any]:
 
 
 def _get_table_name() -> str:
-    return os.environ.get("RESUME_TABLE_NAME", DEFAULT_TABLE_NAME)
+    return os.environ.get("TABLE_NAME") or os.environ.get("RESUME_TABLE_NAME") or DEFAULT_TABLE_NAME
 
 
 def _get_dynamodb_table() -> Any:
